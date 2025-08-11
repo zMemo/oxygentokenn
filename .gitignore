@@ -1,0 +1,9 @@
+.DS_store
+node_modules
+*.txt
+.env
+.sass-cache
+tmp-5644Jes7hS6HEUmy
+.env.local
+.build/
+.build-*.tar.gz
