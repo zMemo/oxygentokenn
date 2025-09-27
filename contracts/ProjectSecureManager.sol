@@ -172,6 +172,18 @@ contract ProjectSecureManager is Ownable {
         
         _createProposal(ProposalType.ADD_OM_TO_SALE, data, _description);
     }
+
+    function proposeAddOCMinter(
+        address _minter,
+        string memory _description
+    ) external onlyApprover {
+        bytes memory data = abi.encodeWithSignature(
+            "addMinter(address)",
+            _minter
+        );
+        
+        _createProposal(ProposalType.ADD_OC_MINTER, data, _description);
+    }
     
     // Approval and execution
     function approveProposal(uint256 _proposalId) external onlyApprover {
@@ -229,6 +241,10 @@ contract ProjectSecureManager is Ownable {
         if (proposal.proposalType == ProposalType.SET_NFT_BURN_REQUIREMENT) {
             (bool success,) = address(nftContract).call(proposal.data);
             require(success, "NFT call failed");
+        } else if (proposal.proposalType == ProposalType.ADD_OC_MINTER) {
+            // Call addMinter on the OCToken through ProjectFactory
+            (bool success,) = address(projectFactory).call(proposal.data);
+            require(success, "OCToken call failed");
         } else {
             // All other calls go to ProjectFactory
             (bool success,) = address(projectFactory).call(proposal.data);
