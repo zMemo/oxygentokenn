@@ -38,7 +38,7 @@ const WalletConnect: React.FC = () => {
     if (address) {
       await navigator.clipboard.writeText(address);
       // You could add a toast notification here
-      console.log('✅ Dirección copiada al portapapeles');
+      console.log(' Dirección copiada al portapapeles');
     }
   };
 

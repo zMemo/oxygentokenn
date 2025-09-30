@@ -194,7 +194,7 @@ const NFTInterface: React.FC = () => {
                   <span className="text-red-900 font-bold text-lg">{parseFloat(burnAmount).toLocaleString()} OC</span>
                 </div>
                 <p className="text-xs text-red-700 mt-1">
-                  ⚠️ Burned tokens are permanently destroyed
+                  ️ Burned tokens are permanently destroyed
                 </p>
               </div>
             )}

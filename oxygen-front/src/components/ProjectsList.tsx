@@ -10,7 +10,7 @@ const ProjectsList: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<string | null>(null);
 
   // Debug logging
-  console.log('🔍 ProjectsList Debug:', {
+  console.log(' ProjectsList Debug:', {
     projects,
     isLoading,
     isError,

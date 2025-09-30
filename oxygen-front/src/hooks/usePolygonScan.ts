@@ -25,13 +25,13 @@ export const usePolygonScan = () => {
         url.searchParams.append(key, value);
       });
 
-      console.log('🔍 PolygonScan API Request:', url.toString());
+      console.log(' PolygonScan API Request:', url.toString());
 
       const response = await fetch(url.toString());
       
       if (!response.ok) {
         const errorText = await response.text();
-        console.error('❌ HTTP Error Response:', {
+        console.error(' HTTP Error Response:', {
           status: response.status,
           statusText: response.statusText,
           body: errorText
@@ -41,25 +41,25 @@ export const usePolygonScan = () => {
 
       const data: PolygonScanResponse<T> = await response.json();
       
-      console.log('📊 PolygonScan API Response:', data);
+      console.log(' PolygonScan API Response:', data);
       
       if (data.status !== '1') {
-        console.error('❌ API Error:', data.message, data.result);
+        console.error(' API Error:', data.message, data.result);
         
         // Handle specific API key errors
         if (data.result && typeof data.result === 'string' && data.result.includes('Invalid API Key')) {
-          throw new Error('❌ API Key inválida.');
+          throw new Error(' API Key inválida.');
         }
         
         throw new Error(data.message || 'API request failed');
       }
 
-      console.log('✅ PolygonScan API Success:', data.result);
+      console.log(' PolygonScan API Success:', data.result);
       return data.result;
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Unknown error occurred';
       setError(errorMessage);
-      console.error('❌ PolygonScan API error:', errorMessage);
+      console.error(' PolygonScan API error:', errorMessage);
       return null;
     } finally {
       setLoading(false);
@@ -205,7 +205,7 @@ export const usePolygonScan = () => {
 
   // Test API connection
   const testApiConnection = async () => {
-    console.log('🧪 Testing PolygonScan API connection...');
+    console.log(' Testing PolygonScan API connection...');
     return makeRequest<string>({
       module: 'proxy',
       action: 'eth_gasPrice',

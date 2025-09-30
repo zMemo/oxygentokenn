@@ -1,4 +1,4 @@
-# 🚀 Quick Test Script for Remix
+#  Quick Test Script for Remix
 
 ## Copy-paste these commands in order:
 
@@ -85,7 +85,7 @@ sellOC("500000000000000000000")
 // - Stake.getStakedBalance(your_address)
 ```
 
-## 🎯 Replace Addresses:
+##  Replace Addresses:
 - `SELLOM_ADDRESS`: Address from getProject()[4]
 - `STAKE_ADDRESS`: Address from getProject()[3]  
 - `NFT_ADDRESS`: Your deployed NFT address

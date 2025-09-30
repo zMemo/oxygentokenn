@@ -21,16 +21,59 @@ export const POLYGON_CONFIG = {
 // Contract ABIs - simplified versions focusing on main functions
 export const CONTRACT_ABIS = {
   projectFactory: [
-    'function createProject(string memory _projectName, uint256 _totalLandOM, uint256 _generateRate, uint256 _stakeRate, uint256 _omPrice) external',
-    'function getProject(string memory _projectName) external view returns (string memory name, address omToken, address generateOC, address stakeContract, address sellOM, uint256 totalLandOM, uint256 generateRate, uint256 stakeRate, uint256 omPrice, bool active)',
-    'function getAllProjects() external view returns (string[] memory)',
-    'function getGlobalOCToken() external view returns (address)',
-    'function getGlobalBuybackOC() external view returns (address)',
-    'function updateProjectRates(string memory _projectName, uint256 _generateRate, uint256 _stakeRate) external',
-    'function updateProjectOMPrice(string memory _projectName, uint256 _omPrice) external',
-    'function updateGlobalOCBuybackPrice(uint256 _ocBuybackPrice) external',
-    'function generateOCForProject(string memory _projectName) external',
-    'event ProjectCreated(string indexed projectName, address omToken, address generateOC, address stakeContract, address sellOM)',
+    {
+      "inputs": [{"name": "_projectName", "type": "string"}],
+      "name": "getProject",
+      "outputs": [
+        {"name": "name", "type": "string"},
+        {"name": "omToken", "type": "address"},
+        {"name": "generateOC", "type": "address"},
+        {"name": "stakeContract", "type": "address"},
+        {"name": "sellOM", "type": "address"},
+        {"name": "totalLandOM", "type": "uint256"},
+        {"name": "generateRate", "type": "uint256"},
+        {"name": "stakeRate", "type": "uint256"},
+        {"name": "omPrice", "type": "uint256"},
+        {"name": "active", "type": "bool"}
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getAllProjects",
+      "outputs": [{"name": "", "type": "string[]"}],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getGlobalOCToken",
+      "outputs": [{"name": "", "type": "address"}],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getGlobalBuybackOC",
+      "outputs": [{"name": "", "type": "address"}],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getProjectCount",
+      "outputs": [{"name": "", "type": "uint256"}],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [{"name": "", "type": "address"}],
+      "stateMutability": "view",
+      "type": "function"
+    }
   ],
   
   ocToken: [
@@ -94,14 +137,91 @@ export const CONTRACT_ABIS = {
   ],
   
   projectSecureManager: [
-    'function proposeCreateProject(string memory _projectName, uint256 _totalLandOM, uint256 _generateRate, uint256 _stakeRate, uint256 _omPrice, string memory _description) external',
-    'function approveProposal(uint256 _proposalId) external',
-    'function getProposal(uint256 _proposalId) external view returns (uint256 id, uint8 proposalType, address proposer, bytes memory data, uint256 approvalCount, bool executed, uint256 createdAt, string memory description)',
-    'function proposalCount() external view returns (uint256)',
-    'function hasApproved(uint256 _proposalId, address _approver) external view returns (bool)',
-    'event ProposalCreated(uint256 indexed proposalId, uint8 proposalType, address indexed proposer, string description)',
-    'event ProposalApproved(uint256 indexed proposalId, address indexed approver)',
-    'event ProposalExecuted(uint256 indexed proposalId, address indexed executor)',
+    {
+      "inputs": [
+        {"name": "_projectName", "type": "string"},
+        {"name": "_totalLandOM", "type": "uint256"},
+        {"name": "_generateRate", "type": "uint256"},
+        {"name": "_stakeRate", "type": "uint256"},
+        {"name": "_omPrice", "type": "uint256"},
+        {"name": "_description", "type": "string"}
+      ],
+      "name": "proposeCreateProject",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {"name": "_minter", "type": "address"},
+        {"name": "_description", "type": "string"}
+      ],
+      "name": "proposeAddOCMinter",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [{"name": "_proposalId", "type": "uint256"}],
+      "name": "approveProposal",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [{"name": "_proposalId", "type": "uint256"}],
+      "name": "getProposal",
+      "outputs": [
+        {"name": "id", "type": "uint256"},
+        {"name": "proposalType", "type": "uint8"},
+        {"name": "proposer", "type": "address"},
+        {"name": "data", "type": "bytes"},
+        {"name": "approvalCount", "type": "uint256"},
+        {"name": "executed", "type": "bool"},
+        {"name": "createdAt", "type": "uint256"},
+        {"name": "description", "type": "string"}
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "proposalCount",
+      "outputs": [{"name": "", "type": "uint256"}],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {"name": "_proposalId", "type": "uint256"},
+        {"name": "_approver", "type": "address"}
+      ],
+      "name": "hasApproved",
+      "outputs": [{"name": "", "type": "bool"}],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [{"name": "_approver", "type": "address"}],
+      "name": "approvers",
+      "outputs": [{"name": "", "type": "bool"}],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "requiredApprovals",
+      "outputs": [{"name": "", "type": "uint256"}],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [{"name": "", "type": "address"}],
+      "stateMutability": "view",
+      "type": "function"
+    }
   ],
 };
 

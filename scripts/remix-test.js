@@ -12,45 +12,45 @@ const addresses = {
 
 // Test functions
 async function runFullTest() {
-    console.log("🚀 Starting Oxygen Ecosystem Test...");
+    console.log(" Starting Oxygen Ecosystem Test...");
     
     try {
         // Step 1: Create Project
-        console.log("📋 Step 1: Creating SELVA2025 project...");
+        console.log(" Step 1: Creating SELVA2025 project...");
         await createProject();
         
         // Step 2: Setup OM Sales
-        console.log("🏪 Step 2: Setting up OM sales...");
+        console.log(" Step 2: Setting up OM sales...");
         await setupOMSales();
         
         // Step 3: Buy OM
-        console.log("💰 Step 3: Buying OM tokens...");
+        console.log(" Step 3: Buying OM tokens...");
         await buyOM();
         
         // Step 4: Stake OM
-        console.log("📈 Step 4: Staking OM tokens...");
+        console.log(" Step 4: Staking OM tokens...");
         await stakeOM();
         
         // Step 5: Generate OC
-        console.log("⚡ Step 5: Generating OC...");
+        console.log(" Step 5: Generating OC...");
         await generateOC();
         
         // Step 6: Claim rewards
-        console.log("🎁 Step 6: Claiming OC rewards...");
+        console.log(" Step 6: Claiming OC rewards...");
         await claimRewards();
         
         // Step 7: Mint NFT
-        console.log("🎨 Step 7: Minting NFT...");
+        console.log(" Step 7: Minting NFT...");
         await mintNFT();
         
         // Step 8: Sell OC
-        console.log("💱 Step 8: Selling OC for USDT...");
+        console.log(" Step 8: Selling OC for USDT...");
         await sellOC();
         
-        console.log("✅ All tests completed successfully!");
+        console.log(" All tests completed successfully!");
         
     } catch (error) {
-        console.error("❌ Test failed:", error);
+        console.error(" Test failed:", error);
     }
 }
 
@@ -63,7 +63,7 @@ async function createProject() {
         500,                      // Stake rate
         200000000                 // 200 USDT
     );
-    console.log("✅ Project SELVA2025 created");
+    console.log(" Project SELVA2025 created");
 }
 
 async function setupOMSales() {
@@ -74,7 +74,7 @@ async function setupOMSales() {
     const omToken = await web3.eth.contract(ProjectOMTokenABI).at(projectInfo[1]);
     await omToken.approve(addresses.projectFactory, "20000000000000000000");
     await factory.addOMToProjectSale("SELVA2025", "20000000000000000000");
-    console.log("✅ 20 OM added to sale");
+    console.log(" 20 OM added to sale");
 }
 
 async function buyOM() {
@@ -88,7 +88,7 @@ async function buyOM() {
     const sellOM = await web3.eth.contract(SellOMABI).at(projectInfo[4]);
     await usdt.approve(projectInfo[4], "2000000000"); // 2000 USDT
     await sellOM.buyOM("10000000000000000000"); // 10 OM
-    console.log("✅ Purchased 10 OM tokens");
+    console.log(" Purchased 10 OM tokens");
 }
 
 async function stakeOM() {
@@ -100,13 +100,13 @@ async function stakeOM() {
     
     await omToken.approve(projectInfo[3], "5000000000000000000"); // 5 OM
     await stake.stake("5000000000000000000");
-    console.log("✅ Staked 5 OM tokens");
+    console.log(" Staked 5 OM tokens");
 }
 
 async function generateOC() {
     const factory = await web3.eth.contract(ProjectFactoryABI).at(addresses.projectFactory);
     await factory.generateOCForProject("SELVA2025");
-    console.log("✅ OC generated for SELVA2025");
+    console.log(" OC generated for SELVA2025");
 }
 
 async function claimRewards() {
@@ -115,7 +115,7 @@ async function claimRewards() {
     
     const stake = await web3.eth.contract(StakeABI).at(projectInfo[3]);
     await stake.claimOC();
-    console.log("✅ OC rewards claimed");
+    console.log(" OC rewards claimed");
 }
 
 async function mintNFT() {
@@ -124,7 +124,7 @@ async function mintNFT() {
     
     await globalOC.approve(addresses.nft, "1000000000000000000000"); // 1000 OC
     await nft.burnAndMintCertificate("1000000000000000000000");
-    console.log("✅ NFT minted successfully");
+    console.log(" NFT minted successfully");
 }
 
 async function sellOC() {
@@ -136,12 +136,12 @@ async function sellOC() {
     
     await globalOC.approve(addresses.globalBuyback, sellAmount);
     await buyback.sellOC(sellAmount);
-    console.log("✅ OC sold for USDT");
+    console.log(" OC sold for USDT");
 }
 
 // Helper function to check balances
 async function checkBalances() {
-    console.log("📊 Current Balances:");
+    console.log(" Current Balances:");
     
     const factory = await web3.eth.contract(ProjectFactoryABI).at(addresses.projectFactory);
     const projectInfo = await factory.getProject("SELVA2025");
@@ -166,8 +166,8 @@ async function checkBalances() {
 }
 
 // Export functions for manual testing
-console.log("🎯 Oxygen Ecosystem Testing Script Loaded!");
-console.log("📋 Available functions:");
+console.log(" Oxygen Ecosystem Testing Script Loaded!");
+console.log(" Available functions:");
 console.log("- runFullTest() - Run complete test suite");
 console.log("- checkBalances() - Check current balances");
 console.log("- createProject() - Create SELVA2025 project");

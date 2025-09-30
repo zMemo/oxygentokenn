@@ -3,33 +3,58 @@ import { parseEther, formatEther, type Address } from 'viem';
 import { CONTRACT_ADDRESSES, CONTRACT_ABIS } from '../config/contracts';
 import { type Project, type StakeInfo } from '../types/contracts';
 
-// Project Factory hooks
-export const useProjectFactory = () => {
+// Project Secure Manager hooks (for governance)
+export const useProjectSecureManager = () => {
   const { writeContract, data: hash, isPending, error } = useWriteContract();
 
-  const createProject = async (
+  const proposeCreateProject = async (
     projectName: string,
     totalLandOM: string,
     generateRate: string,
     stakeRate: string,
-    omPrice: string
+    omPrice: string,
+    description: string
   ) => {
     return writeContract({
-      address: CONTRACT_ADDRESSES.projectFactory as Address,
-      abi: CONTRACT_ABIS.projectFactory,
-      functionName: 'createProject',
+      address: CONTRACT_ADDRESSES.projectSecureManager as Address,
+      abi: CONTRACT_ABIS.projectSecureManager,
+      functionName: 'proposeCreateProject',
       args: [
         projectName,
         parseEther(totalLandOM),
         parseEther(generateRate),
         parseEther(stakeRate),
-        parseEther(omPrice)
+        parseEther(omPrice),
+        description
       ],
     });
   };
 
+  const proposeAddOCMinter = async (
+    minterAddress: string,
+    description: string
+  ) => {
+    return writeContract({
+      address: CONTRACT_ADDRESSES.projectSecureManager as Address,
+      abi: CONTRACT_ABIS.projectSecureManager,
+      functionName: 'proposeAddOCMinter',
+      args: [minterAddress, description],
+    });
+  };
+
+  const approveProposal = async (proposalId: number) => {
+    return writeContract({
+      address: CONTRACT_ADDRESSES.projectSecureManager as Address,
+      abi: CONTRACT_ABIS.projectSecureManager,
+      functionName: 'approveProposal',
+      args: [proposalId],
+    });
+  };
+
   return {
-    createProject,
+    proposeCreateProject,
+    proposeAddOCMinter,
+    approveProposal,
     hash,
     isPending,
     error,
@@ -72,7 +97,7 @@ export const useGetAllProjects = () => {
   });
 
   // Debug logging
-  console.log('🔍 useGetAllProjects Debug:', {
+  console.log(' useGetAllProjects Debug:', {
     contractAddress: CONTRACT_ADDRESSES.projectFactory,
     data,
     isError,
@@ -314,6 +339,79 @@ export const useTokenApproval = (tokenAddress: string) => {
     hash,
     isPending,
     error,
+  };
+};
+
+// ProjectSecureManager read hooks
+export const useGetProposal = (proposalId: number) => {
+  const { data, isError, isLoading, refetch } = useReadContract({
+    address: CONTRACT_ADDRESSES.projectSecureManager as Address,
+    abi: CONTRACT_ABIS.projectSecureManager,
+    functionName: 'getProposal',
+    args: [proposalId],
+  });
+
+  const proposal = data && Array.isArray(data) ? {
+    id: Number(data[0]),
+    proposalType: Number(data[1]),
+    proposer: data[2] as string,
+    data: data[3] as string,
+    approvalCount: Number(data[4]),
+    executed: data[5] as boolean,
+    createdAt: Number(data[6]),
+    description: data[7] as string,
+  } : null;
+
+  return {
+    proposal,
+    isError,
+    isLoading,
+    refetch,
+  };
+};
+
+export const useProposalCount = () => {
+  const { data, isError, isLoading, refetch } = useReadContract({
+    address: CONTRACT_ADDRESSES.projectSecureManager as Address,
+    abi: CONTRACT_ABIS.projectSecureManager,
+    functionName: 'proposalCount',
+  });
+
+  return {
+    count: data ? Number(data) : 0,
+    isError,
+    isLoading,
+    refetch,
+  };
+};
+
+export const useIsApprover = (address: string) => {
+  const { data, isError, isLoading } = useReadContract({
+    address: CONTRACT_ADDRESSES.projectSecureManager as Address,
+    abi: CONTRACT_ABIS.projectSecureManager,
+    functionName: 'approvers',
+    args: [address],
+  });
+
+  return {
+    isApprover: !!data,
+    isError,
+    isLoading,
+  };
+};
+
+export const useHasApproved = (proposalId: number, approverAddress: string) => {
+  const { data, isError, isLoading } = useReadContract({
+    address: CONTRACT_ADDRESSES.projectSecureManager as Address,
+    abi: CONTRACT_ABIS.projectSecureManager,
+    functionName: 'hasApproved',
+    args: [proposalId, approverAddress],
+  });
+
+  return {
+    hasApproved: !!data,
+    isError,
+    isLoading,
   };
 };
 
