@@ -62,11 +62,11 @@ const TransactionHistory: React.FC = () => {
   if (!address) {
     return (
       <div className="space-y-4">
-        <h2 className="text-2xl font-bold text-gray-900">Transaction History</h2>
+        <h2 className="text-2xl font-semibold text-slate-900">Transaction History</h2>
         <Card>
           <CardContent className="text-center py-8">
-            <History className="h-12 w-12 mx-auto mb-4 text-gray-400" />
-            <p className="text-gray-600">Connect your wallet to view transaction history</p>
+            <History className="h-12 w-12 mx-auto mb-4 text-slate-400" />
+            <p className="text-slate-600">Connect your wallet to view transaction history</p>
           </CardContent>
         </Card>
       </div>
@@ -76,8 +76,8 @@ const TransactionHistory: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Transaction History</h2>
-        <p className="text-gray-600">
+        <h2 className="text-2xl font-semibold text-slate-900 mb-2">Transaction History</h2>
+        <p className="text-slate-600">
           View your transaction history and monitor pending transactions
         </p>
       </div>

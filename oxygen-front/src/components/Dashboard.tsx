@@ -56,62 +56,58 @@ const Dashboard: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
+    <div className="flex h-screen bg-gray-100 font-sans">
+      {/* Sidebar Navigation */}
+      {isConnected && (
+        <aside className="w-64 bg-white border-r border-slate-200">
+          <div className="p-6">
             <div className="flex items-center space-x-3">
-              <div className="flex items-center justify-center w-8 h-8 bg-primary-600 rounded-lg">
-                <Leaf className="h-5 w-5 text-white" />
+              <div className="flex items-center justify-center w-10 h-10 bg-slate-900 text-white">
+                <Leaf className="h-6 w-6" />
               </div>
-              <div>
-                <h1 className="text-xl font-bold text-gray-900">Oxygen Carbon Credits</h1>
-                <p className="text-xs text-gray-500">Decentralized Carbon Credit Platform</p>
-              </div>
+              <h1 className="text-xl font-semibold text-slate-900">Oxygen</h1>
             </div>
-            
-            {isConnected && (
-              <div className="flex items-center space-x-4">
-                <WalletConnect />
-              </div>
-            )}
           </div>
-        </div>
-      </header>
+          <nav className="px-4">
+            {tabs.map((tab) => {
+              const Icon = tab.icon;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`w-full flex items-center space-x-3 px-4 py-3 text-sm font-medium transition-all duration-200 ${
+                    activeTab === tab.id
+                      ? 'bg-slate-900 text-white'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  }`}
+                >
+                  <Icon className="h-5 w-5" />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </aside>
+      )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex flex-col lg:flex-row gap-8">
-          {/* Sidebar Navigation */}
-          {isConnected && (
-            <div className="lg:w-64">
-              <nav className="space-y-2">
-                {tabs.map((tab) => {
-                  const Icon = tab.icon;
-                  return (
-                    <button
-                      key={tab.id}
-                      onClick={() => setActiveTab(tab.id)}
-                      className={`w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        activeTab === tab.id
-                          ? 'bg-primary-100 text-primary-700'
-                          : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
-                      }`}
-                    >
-                      <Icon className="h-5 w-5" />
-                      <span>{tab.label}</span>
-                    </button>
-                  );
-                })}
-              </nav>
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col overflow-hidden">
+        {/* Header */}
+        <header className="bg-white border-b border-slate-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-end h-20">
+              {isConnected && (
+                <div className="flex items-center space-x-4">
+                  <WalletConnect />
+                </div>
+              )}
             </div>
-          )}
-
-          {/* Main Content */}
-          <div className="flex-1">
-            {renderContent()}
           </div>
-        </div>
+        </header>
+
+        <main className="flex-1 overflow-x-hidden overflow-y-auto bg-slate-50 p-8">
+          {renderContent()}
+        </main>
       </div>
     </div>
   );
@@ -123,51 +119,48 @@ const OverviewTab: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Dashboard Overview</h2>
-        <p className="text-gray-600">
-          Welcome to Oxygen Carbon Credits platform. Manage your carbon credits, stake tokens, and earn rewards.
-        </p>
+        <h2 className="text-2xl font-semibold text-slate-900 mb-2">Dashboard Overview</h2>
       </div>
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">OC Balance</CardTitle>
+            <CardTitle className="text-sm font-medium text-slate-600">OC Balance</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">0.00</div>
-            <p className="text-xs text-gray-500">Oxygen Carbon Credits</p>
+            <div className="text-2xl font-semibold text-slate-900">0.00</div>
+            <p className="text-xs text-slate-500">Oxygen Carbon Credits</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Staked OM</CardTitle>
+            <CardTitle className="text-sm font-medium text-slate-600">Staked OM</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">0.00</div>
-            <p className="text-xs text-gray-500">Oxygen Land Tokens</p>
+            <div className="text-2xl font-semibold text-slate-900">0.00</div>
+            <p className="text-xs text-slate-500">Oxygen Land Tokens</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Pending Rewards</CardTitle>
+            <CardTitle className="text-sm font-medium text-slate-600">Pending Rewards</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">0.00</div>
-            <p className="text-xs text-gray-500">OC Tokens</p>
+            <div className="text-2xl font-semibold text-slate-900">0.00</div>
+            <p className="text-xs text-slate-500">OC Tokens</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">NFT Certificates</CardTitle>
+            <CardTitle className="text-sm font-medium text-slate-600">NFT Certificates</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">0</div>
-            <p className="text-xs text-gray-500">Carbon Neutrality Certificates</p>
+            <div className="text-2xl font-semibold text-slate-900">0</div>
+            <p className="text-xs text-slate-500">Carbon Neutrality Certificates</p>
           </CardContent>
         </Card>
       </div>

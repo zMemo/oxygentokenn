@@ -62,14 +62,25 @@ export const useProjectSecureManager = () => {
 };
 
 export const useGetProject = (projectName: string) => {
-  const { data, isError, isLoading } = useReadContract({
+  const { data, isError, isLoading, error } = useReadContract({
     address: CONTRACT_ADDRESSES.projectFactory as Address,
     abi: CONTRACT_ABIS.projectFactory,
     functionName: 'getProject',
     args: [projectName],
   });
 
-  const project: Project | null = data && Array.isArray(data) ? {
+  // Debug logging
+  console.log(' useGetProject Debug:', {
+    projectName,
+    data,
+    isError,
+    isLoading,
+    error,
+    dataType: typeof data,
+    dataIsArray: Array.isArray(data)
+  });
+
+  const project: Project | null = data && Array.isArray(data) && data.length >= 10 ? {
     name: data[0] as string,
     omToken: data[1] as string,
     generateOC: data[2] as string,
@@ -86,6 +97,7 @@ export const useGetProject = (projectName: string) => {
     project,
     isError,
     isLoading,
+    error,
   };
 };
 
@@ -104,11 +116,15 @@ export const useGetAllProjects = () => {
     isLoading,
     error,
     dataType: typeof data,
-    dataIsArray: Array.isArray(data)
+    dataIsArray: Array.isArray(data),
+    dataLength: Array.isArray(data) ? data.length : 'N/A'
   });
 
+  // Handle the case where data is undefined or empty array
+  const projects = (data && Array.isArray(data) && data.length > 0) ? data as string[] : [];
+
   return {
-    projects: (data as string[]) || [],
+    projects,
     isError,
     isLoading,
     refetch,

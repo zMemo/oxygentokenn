@@ -22,7 +22,7 @@ const Input: React.FC<InputProps> = ({
       {label && (
         <label
           htmlFor={inputId}
-          className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+          className="text-sm font-medium text-slate-700"
         >
           {label}
         </label>
@@ -30,17 +30,17 @@ const Input: React.FC<InputProps> = ({
       <input
         id={inputId}
         className={clsx(
-          'input',
-          error && 'border-red-500 focus-visible:ring-red-500',
+          'flex h-10 w-full border border-slate-300 bg-transparent px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50 transition-colors duration-200 ease-in-out',
+          error && 'border-red-500 text-red-600 focus:ring-red-500',
           className
         )}
         {...props}
       />
       {error && (
-        <p className="text-sm text-red-600">{error}</p>
+        <p className="text-sm font-medium text-red-600">{error}</p>
       )}
       {helperText && !error && (
-        <p className="text-sm text-muted-foreground">{helperText}</p>
+        <p className="text-sm text-slate-500">{helperText}</p>
       )}
     </div>
   );

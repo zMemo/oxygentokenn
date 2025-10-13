@@ -57,7 +57,7 @@ const WalletConnect: React.FC = () => {
           className="flex items-center space-x-2 min-w-[200px]"
         >
           <div className="flex items-center space-x-2">
-            <div className={`h-2 w-2 rounded-full ${(isOnPolygon || isOnAmoy) ? 'bg-green-500' : 'bg-yellow-500'}`}></div>
+            <div className={`h-2 w-2 ${(isOnPolygon || isOnAmoy) ? 'bg-green-500' : 'bg-yellow-500'}`}></div>
             <User className="h-4 w-4" />
             <span className="font-mono text-sm">
               {address && formatAddress(address)}
@@ -68,19 +68,19 @@ const WalletConnect: React.FC = () => {
 
         {/* Dropdown Menu */}
         {showDropdown && (
-          <div className="absolute right-0 mt-2 w-80 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
+          <div className="absolute right-0 mt-2 w-80 bg-white border border-slate-200 shadow-lg z-50">
             <div className="p-4">
               {/* Account Info */}
-              <div className="space-y-3 pb-3 border-b border-gray-100">
+              <div className="space-y-3 pb-3 border-b border-slate-200">
                 <div className="flex items-center space-x-2">
-                  <Wallet className="h-5 w-5 text-primary-600" />
-                  <span className="text-sm font-medium">Wallet Connected</span>
+                  <Wallet className="h-5 w-5 text-slate-600" />
+                  <span className="text-sm font-medium text-slate-900">Wallet Connected</span>
                 </div>
-                
+
                 <div className="space-y-2">
-                  <p className="text-xs text-gray-600">Address:</p>
+                  <p className="text-xs text-slate-600">Address:</p>
                   <div className="flex items-center space-x-2">
-                    <p className="font-mono text-sm bg-gray-100 p-2 rounded flex-1">
+                    <p className="font-mono text-sm bg-slate-100 p-2 flex-1">
                       {address}
                     </p>
                     <Button
@@ -96,13 +96,13 @@ const WalletConnect: React.FC = () => {
               </div>
 
               {/* Network Status */}
-              <div className="py-3 border-b border-gray-100">
+              <div className="py-3 border-b border-slate-200">
                 {!isOnPolygon && !isOnAmoy && (
-                  <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+                  <div className="bg-yellow-50 border border-yellow-200 p-3">
                     <div className="flex items-center space-x-2">
                       <AlertTriangle className="h-4 w-4 text-yellow-600" />
                       <span className="text-sm text-yellow-800">
-                        Red incorrecta - Cambia a Amoy testnet
+                        Wrong Network - Switch to Amoy testnet
                       </span>
                     </div>
                     <Button
@@ -111,17 +111,17 @@ const WalletConnect: React.FC = () => {
                       className="mt-2 w-full"
                       onClick={switchToAmoy}
                     >
-                      Cambiar a Amoy
+                      Switch to Amoy
                     </Button>
                   </div>
                 )}
 
                 {(isOnPolygon || isOnAmoy) && (
-                  <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                  <div className="bg-green-50 border border-green-200 p-3">
                     <div className="flex items-center space-x-2">
-                      <div className="h-2 w-2 bg-green-500 rounded-full"></div>
+                      <div className="h-2 w-2 bg-green-500"></div>
                       <span className="text-sm text-green-800">
-                        Conectado a {isOnPolygon ? 'Polygon Mainnet' : 'Amoy Testnet'}
+                        Connected to {isOnPolygon ? 'Polygon Mainnet' : 'Amoy Testnet'}
                       </span>
                     </div>
                   </div>
@@ -136,7 +136,7 @@ const WalletConnect: React.FC = () => {
                   className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50"
                 >
                   <LogOut className="h-4 w-4 mr-2" />
-                  Desconectar Wallet
+                  Disconnect Wallet
                 </Button>
               </div>
             </div>
@@ -150,9 +150,9 @@ const WalletConnect: React.FC = () => {
     <Card className="w-full max-w-md">
       <CardContent className="space-y-4">
         <div className="text-center">
-          <Wallet className="h-12 w-12 text-primary-600 mx-auto mb-4" />
-          <h3 className="text-lg font-semibold mb-2">Connect Your Wallet</h3>
-          <p className="text-sm text-gray-600 mb-4">
+          <Wallet className="h-12 w-12 text-slate-600 mx-auto mb-4" />
+          <h3 className="text-lg font-semibold text-slate-900 mb-2">Connect Your Wallet</h3>
+          <p className="text-sm text-slate-600 mb-4">
             Connect your wallet to interact with Oxygen Carbon Credits
           </p>
         </div>
@@ -171,7 +171,7 @@ const WalletConnect: React.FC = () => {
           ))}
         </div>
 
-        <div className="text-xs text-gray-500 text-center">
+        <div className="text-xs text-slate-500 text-center">
           Make sure you're on the Amoy testnet to interact with the contracts
         </div>
       </CardContent>

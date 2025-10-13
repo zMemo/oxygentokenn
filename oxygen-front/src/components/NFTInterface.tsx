@@ -11,15 +11,12 @@ import {
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from './ui/Card';
 import Button from './ui/Button';
 import Input from './ui/Input';
-import { useToast } from './ui/Toaster';
 import { CONTRACT_ADDRESSES, POLYGON_CONFIG } from '../config/contracts';
 
 const NFTInterface: React.FC = () => {
   const { address } = useAccount();
   const [burnAmount, setBurnAmount] = useState('');
   const [needsApproval, setNeedsApproval] = useState(true);
-  
-  const { addToast } = useToast();
   
   // Contract interactions
   const { 
@@ -45,46 +42,30 @@ const NFTInterface: React.FC = () => {
 
   useEffect(() => {
     if (mintSuccess) {
-      addToast({
-        type: 'success',
-        title: 'Certificate Minted!',
-        description: 'Your Carbon Neutrality Certificate has been minted successfully',
-      });
+      console.log('Certificate Minted!', 'Your Carbon Neutrality Certificate has been minted successfully');
       setBurnAmount('');
       refetchOCBalance();
     }
-  }, [mintSuccess, addToast, refetchOCBalance]);
+  }, [mintSuccess, refetchOCBalance]);
 
   useEffect(() => {
     if (approvalSuccess) {
-      addToast({
-        type: 'success',
-        title: 'Approval Successful',
-        description: 'You can now burn your OC tokens to mint an NFT',
-      });
+      console.log('Approval Successful', 'You can now burn your OC tokens to mint an NFT');
       setNeedsApproval(false);
     }
-  }, [approvalSuccess, addToast]);
+  }, [approvalSuccess]);
 
   useEffect(() => {
     if (mintError) {
-      addToast({
-        type: 'error',
-        title: 'Minting Failed',
-        description: mintError.message || 'Transaction failed',
-      });
+      console.error('Minting Failed', mintError.message || 'Transaction failed');
     }
-  }, [mintError, addToast]);
+  }, [mintError]);
 
   useEffect(() => {
     if (approvalError) {
-      addToast({
-        type: 'error',
-        title: 'Approval Failed',
-        description: approvalError.message || 'Transaction failed',
-      });
+      console.error('Approval Failed', approvalError.message || 'Transaction failed');
     }
-  }, [approvalError, addToast]);
+  }, [approvalError]);
 
   const canMint = parseFloat(burnAmount) >= parseFloat(burnRequirement) && 
                   parseFloat(burnAmount) <= parseFloat(ocBalance);
@@ -114,15 +95,15 @@ const NFTInterface: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Carbon Neutrality Certificates</h2>
-        <p className="text-gray-600">
-          Burn your OC tokens to mint permanent, soulbound NFT certificates proving your carbon neutrality
+        <h2 className="text-3xl font-semibold text-slate-900 mb-2">Carbon Neutrality Certificates</h2>
+        <p className="text-slate-600 max-w-2xl">
+          Burn your OC tokens to mint permanent, soulbound NFT certificates, providing verifiable proof of your commitment to carbon neutrality.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Minting Interface */}
         <Card>
           <CardHeader>
@@ -134,20 +115,20 @@ const NFTInterface: React.FC = () => {
               Burn OC tokens to mint a permanent Carbon Neutrality Certificate NFT
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-6">
             {/* Requirements Info */}
-            <div className="bg-gray-50 p-4 rounded-lg space-y-2">
-              <div className="flex justify-between text-sm">
-                <span>Minimum Burn Requirement:</span>
-                <span className="font-medium">{parseFloat(burnRequirement).toLocaleString()} OC</span>
+            <div className="bg-gray-100 p-4 rounded-xl border border-gray-200 space-y-3">
+              <div className="flex justify-between items-center text-sm">
+                <span className="text-gray-600">Minimum Burn Requirement:</span>
+                <span className="font-semibold text-lg text-gray-800">{parseFloat(burnRequirement).toLocaleString()} OC</span>
               </div>
-              <div className="flex justify-between text-sm">
-                <span>Your OC Balance:</span>
-                <span className="font-medium">{parseFloat(ocBalance).toLocaleString()} OC</span>
+              <div className="flex justify-between items-center text-sm">
+                <span className="text-gray-600">Your OC Balance:</span>
+                <span className="font-semibold text-lg text-gray-800">{parseFloat(ocBalance).toLocaleString()} OC</span>
               </div>
-              <div className="flex justify-between text-sm">
-                <span>Your Certificates:</span>
-                <span className="font-medium">{nftBalance} NFT(s)</span>
+              <div className="flex justify-between items-center text-sm">
+                <span className="text-gray-600">Your Certificates:</span>
+                <span className="font-semibold text-lg text-gray-800">{nftBalance} NFT(s)</span>
               </div>
             </div>
 
@@ -188,13 +169,13 @@ const NFTInterface: React.FC = () => {
 
             {/* Burn Amount Display */}
             {burnAmount && (
-              <div className="bg-red-50 border border-red-200 rounded-lg p-3">
+              <div className="bg-red-50 border border-red-200 rounded-xl p-4">
                 <div className="flex justify-between items-center">
                   <span className="text-red-800 font-medium">OC to Burn:</span>
-                  <span className="text-red-900 font-bold text-lg">{parseFloat(burnAmount).toLocaleString()} OC</span>
+                  <span className="text-red-900 font-bold text-xl">{parseFloat(burnAmount).toLocaleString()} OC</span>
                 </div>
-                <p className="text-xs text-red-700 mt-1">
-                  ️ Burned tokens are permanently destroyed
+                <p className="text-xs text-red-700 mt-1 text-center">
+                  ⚠️ Burned tokens are permanently destroyed.
                 </p>
               </div>
             )}
@@ -226,7 +207,7 @@ const NFTInterface: React.FC = () => {
             </div>
 
             {!canMint && burnAmount && (
-              <div className="flex items-center space-x-2 text-red-600 text-sm">
+              <div className="flex items-center space-x-2 text-red-600 text-sm mt-2">
                 <AlertCircle className="h-4 w-4" />
                 <span>
                   {parseFloat(burnAmount) < parseFloat(burnRequirement) 
@@ -243,57 +224,50 @@ const NFTInterface: React.FC = () => {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center">
-              <Award className="h-5 w-5 mr-2" />
+              <Award className="h-5 w-5 mr-3 text-emerald-500" />
               Your Certificates
             </CardTitle>
             <CardDescription>
               Your Carbon Neutrality Certificate NFT collection
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-5">
             {/* Collection Stats */}
-            <div className="space-y-3">
-              <div className="flex justify-between">
+            <div className="bg-gray-100 p-4 rounded-xl border border-gray-200">
+              <div className="flex justify-between items-center">
                 <span className="text-gray-600">Certificates Owned:</span>
-                <span className="font-medium text-2xl">{nftBalance}</span>
-              </div>
-              <div className="flex justify-between text-sm">
-                <span className="text-gray-600">Total OC Burned:</span>
-                <span className="font-medium">
-                  {/* This would need to be tracked separately */}
-                  - OC
-                </span>
+                <span className="font-semibold text-2xl text-gray-800">{nftBalance}</span>
               </div>
             </div>
 
             {/* Certificate Display */}
-            <div className="pt-4 border-t border-gray-200">
+            <div className="pt-4">
               {parseInt(nftBalance) > 0 ? (
-                <div className="space-y-3">
-                  <h4 className="font-medium text-gray-900">Your Certificates</h4>
-                  <div className="grid grid-cols-1 gap-3">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Your Collection</h4>
+                  <div className="grid grid-cols-1 gap-4">
                     {Array.from({ length: parseInt(nftBalance) }, (_, i) => (
-                      <div key={i} className="bg-gradient-to-r from-green-50 to-blue-50 border border-green-200 rounded-lg p-3">
+                      <div key={i} className="bg-gradient-to-r from-green-100 to-emerald-100 border border-green-200 rounded-xl p-4 shadow-sm">
                         <div className="flex items-center justify-between">
-                          <div className="flex items-center space-x-2">
-                            <Award className="h-5 w-5 text-green-600" />
-                            <span className="font-medium">Certificate #{i + 1}</span>
+                          <div className="flex items-center space-x-3">
+                            <Award className="h-6 w-6 text-green-600" />
+                            <span className="font-semibold text-green-800">Certificate #{i + 1}</span>
                           </div>
-                          <span className="text-xs text-green-600 bg-green-100 px-2 py-1 rounded-full">
+                          <span className="text-xs font-medium text-green-700 bg-green-200 px-2.5 py-1 rounded-full">
                             Soulbound
                           </span>
                         </div>
-                        <p className="text-xs text-gray-600 mt-1">
-                          Carbon Neutrality Certificate - Non-transferable
+                        <p className="text-xs text-gray-600 mt-2">
+                          This non-transferable NFT represents your commitment to carbon neutrality.
                         </p>
                       </div>
                     ))}
                   </div>
                 </div>
               ) : (
-                <div className="text-center py-6">
-                  <Award className="h-12 w-12 mx-auto mb-3 text-gray-400" />
-                  <p className="text-gray-600 mb-2">No certificates yet</p>
+                <div className="text-center py-8 bg-gray-50 rounded-xl">
+                  <Award className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+                  <p className="text-gray-600 font-semibold mb-2">No certificates yet</p>
                   <p className="text-sm text-gray-500">
                     Burn OC tokens to mint your first certificate
                   </p>
@@ -315,16 +289,16 @@ const NFTInterface: React.FC = () => {
             </div>
 
             {/* Info Box */}
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
-              <div className="flex items-start space-x-2">
-                <Award className="h-4 w-4 text-blue-600 mt-0.5" />
+            <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
+              <div className="flex items-start space-x-3">
+                <Award className="h-5 w-5 text-blue-600 mt-0.5" />
                 <div className="text-sm text-blue-800">
-                  <p className="font-medium">About Certificates:</p>
-                  <ul className="mt-1 space-y-1 text-xs">
-                    <li>• Soulbound NFTs (cannot be transferred)</li>
-                    <li>• Permanent proof of carbon neutrality</li>
-                    <li>• Requires burning OC tokens</li>
-                    <li>• Each certificate is unique and verifiable</li>
+                  <p className="font-semibold">About Certificates:</p>
+                  <ul className="mt-2 space-y-1 text-xs list-disc list-inside">
+                    <li>Soulbound NFTs (cannot be transferred)</li>
+                    <li>Permanent proof of carbon neutrality</li>
+                    <li>Requires burning OC tokens</li>
+                    <li>Each certificate is unique and verifiable</li>
                   </ul>
                 </div>
               </div>

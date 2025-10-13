@@ -13,14 +13,12 @@ import {
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from './ui/Card';
 import Button from './ui/Button';
 import Input from './ui/Input';
-import { useToast } from './ui/Toaster';
 import { USDT_ADDRESS } from '../config/contracts';
 
 const TokenSaleInterface: React.FC = () => {
   const { address } = useAccount();
   const { projects, isLoading: projectsLoading } = useGetAllProjects();
   const [selectedProject, setSelectedProject] = useState<string>('');
-  const { addToast } = useToast();
 
   useEffect(() => {
     if (projects && projects.length > 0 && !selectedProject) {
@@ -31,7 +29,7 @@ const TokenSaleInterface: React.FC = () => {
   if (projectsLoading) {
     return (
       <div className="space-y-4">
-        <h2 className="text-2xl font-bold text-gray-900">Token Trading</h2>
+        <h2 className="text-2xl font-semibold text-slate-900">Token Trading</h2>
         <Card className="animate-pulse">
           <CardContent className="h-64"></CardContent>
         </Card>
@@ -42,11 +40,14 @@ const TokenSaleInterface: React.FC = () => {
   if (!projects || projects.length === 0) {
     return (
       <div className="space-y-4">
-        <h2 className="text-2xl font-bold text-gray-900">Token Trading</h2>
+        <h2 className="text-2xl font-semibold text-slate-900">Token Trading</h2>
         <Card>
           <CardContent className="text-center py-8">
-            <ShoppingCart className="h-12 w-12 mx-auto mb-4 text-gray-400" />
-            <p className="text-gray-600">No projects available for trading</p>
+            <ShoppingCart className="h-12 w-12 mx-auto mb-4 text-slate-400" />
+            <p className="text-slate-600 mb-2">No projects available for trading</p>
+            <p className="text-sm text-slate-500">
+              Projects need to be created first before token trading is available.
+            </p>
           </CardContent>
         </Card>
       </div>
@@ -54,25 +55,25 @@ const TokenSaleInterface: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Token Trading</h2>
-        <p className="text-gray-600">
-          Buy OM tokens from available projects to participate in carbon credit generation
+        <h2 className="text-3xl font-semibold text-slate-900 mb-2">Token Trading</h2>
+        <p className="text-slate-600 max-w-2xl">
+          Buy OM tokens from available projects to participate in carbon credit generation. Select a project to see the available tokens for sale.
         </p>
       </div>
 
       {/* Project Selection */}
       <Card>
         <CardHeader>
-          <CardTitle>Select Project</CardTitle>
+          <CardTitle>Select a Project to Trade</CardTitle>
           <CardDescription>Choose a project to buy OM tokens from</CardDescription>
         </CardHeader>
         <CardContent>
           <select
             value={selectedProject}
             onChange={(e) => setSelectedProject(e.target.value)}
-            className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
           >
             {projects.map((project) => (
               <option key={project} value={project}>
@@ -100,7 +101,6 @@ const TokenSalePanel: React.FC<TokenSalePanelProps> = ({ projectName, userAddres
   const [needsApproval, setNeedsApproval] = useState(true);
   
   const { project, isLoading: projectLoading } = useGetProject(projectName);
-  const { addToast } = useToast();
   
   // Contract interactions
   const { 
@@ -127,51 +127,40 @@ const TokenSalePanel: React.FC<TokenSalePanelProps> = ({ projectName, userAddres
 
   useEffect(() => {
     if (buySuccess) {
-      addToast({
-        type: 'success',
-        title: 'Purchase Successful',
-        description: 'Your OM tokens have been purchased successfully',
-      });
+      console.log('Purchase Successful', 'Your OM tokens have been purchased successfully');
       setBuyAmount('');
     }
-  }, [buySuccess, addToast]);
+  }, [buySuccess]);
 
   useEffect(() => {
     if (approvalSuccess) {
-      addToast({
-        type: 'success',
-        title: 'Approval Successful',
-        description: 'You can now purchase OM tokens',
-      });
+      console.log('Approval Successful', 'You can now purchase OM tokens');
       setNeedsApproval(false);
     }
-  }, [approvalSuccess, addToast]);
+  }, [approvalSuccess]);
 
   useEffect(() => {
     if (buyError) {
-      addToast({
-        type: 'error',
-        title: 'Purchase Failed',
-        description: buyError.message || 'Transaction failed',
-      });
+      console.error('Purchase Failed', buyError.message || 'Transaction failed');
     }
-  }, [buyError, addToast]);
+  }, [buyError]);
 
   useEffect(() => {
     if (approvalError) {
-      addToast({
-        type: 'error',
-        title: 'Approval Failed',
-        description: approvalError.message || 'Transaction failed',
-      });
+      console.error('Approval Failed', approvalError.message || 'Transaction failed');
     }
-  }, [approvalError, addToast]);
+  }, [approvalError]);
 
   if (projectLoading || !project) {
     return (
-      <Card className="animate-pulse">
-        <CardContent className="h-96"></CardContent>
-      </Card>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+        <Card className="animate-pulse">
+          <CardContent className="h-96 bg-gray-200 rounded-lg"></CardContent>
+        </Card>
+        <Card className="animate-pulse">
+          <CardContent className="h-96 bg-gray-200 rounded-lg"></CardContent>
+        </Card>
+      </div>
     );
   }
 
@@ -206,7 +195,7 @@ const TokenSalePanel: React.FC<TokenSalePanelProps> = ({ projectName, userAddres
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6 animate-fade-in">
       {/* Purchase Interface */}
       <Card>
         <CardHeader>
@@ -218,20 +207,20 @@ const TokenSalePanel: React.FC<TokenSalePanelProps> = ({ projectName, userAddres
             Purchase {projectName} OM tokens with USDT
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-6">
           {/* Market Info */}
-          <div className="bg-gray-50 p-4 rounded-lg space-y-2">
-            <div className="flex justify-between text-sm">
-              <span>Available OM:</span>
-              <span className="font-medium">{parseFloat(availableOM).toLocaleString()} OM</span>
+          <div className="bg-gray-100 p-4 rounded-xl border border-gray-200 space-y-3">
+            <div className="flex justify-between items-center text-sm">
+              <span className="text-gray-600">Available OM:</span>
+              <span className="font-semibold text-lg text-gray-800">{parseFloat(availableOM).toLocaleString()} OM</span>
             </div>
-            <div className="flex justify-between text-sm">
-              <span>Price per OM:</span>
-              <span className="font-medium">${parseFloat(pricePerOM).toLocaleString()} USDT</span>
+            <div className="flex justify-between items-center text-sm">
+              <span className="text-gray-600">Price per OM:</span>
+              <span className="font-semibold text-lg text-gray-800">${parseFloat(pricePerOM).toLocaleString()} USDT</span>
             </div>
-            <div className="flex justify-between text-sm">
-              <span>Your USDT Balance:</span>
-              <span className="font-medium">{parseFloat(usdtBalance).toLocaleString()} USDT</span>
+            <div className="flex justify-between items-center text-sm">
+              <span className="text-gray-600">Your USDT Balance:</span>
+              <span className="font-semibold text-lg text-gray-800">{parseFloat(usdtBalance).toLocaleString()} USDT</span>
             </div>
           </div>
 
@@ -271,10 +260,10 @@ const TokenSalePanel: React.FC<TokenSalePanelProps> = ({ projectName, userAddres
 
           {/* Total Cost Display */}
           {buyAmount && (
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+            <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
               <div className="flex justify-between items-center">
                 <span className="text-blue-800 font-medium">Total Cost:</span>
-                <span className="text-blue-900 font-bold text-lg">{totalCost} USDT</span>
+                <span className="text-blue-900 font-bold text-xl">{totalCost} USDT</span>
               </div>
             </div>
           )}
@@ -306,7 +295,7 @@ const TokenSalePanel: React.FC<TokenSalePanelProps> = ({ projectName, userAddres
           </div>
 
           {!canBuy && buyAmount && (
-            <div className="flex items-center space-x-2 text-red-600 text-sm">
+            <div className="flex items-center space-x-2 text-red-600 text-sm mt-2">
               <AlertCircle className="h-4 w-4" />
               <span>
                 {parseFloat(buyAmount) > parseFloat(availableOM) 
@@ -323,52 +312,54 @@ const TokenSalePanel: React.FC<TokenSalePanelProps> = ({ projectName, userAddres
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center">
-            <Coins className="h-5 w-5 mr-2" />
+            <Coins className="h-5 w-5 mr-3 text-emerald-500" />
             Your Portfolio
           </CardTitle>
           <CardDescription>
-            Current holdings and project statistics
+            Current holdings and project statistics for {projectName}
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-5">
           {/* Portfolio Stats */}
-          <div className="space-y-3">
-            <div className="flex justify-between">
+          <div className="space-y-4 bg-gray-100 p-4 rounded-xl border border-gray-200">
+            <div className="flex justify-between items-center">
               <span className="text-gray-600">Your OM Balance:</span>
-              <span className="font-medium">{parseFloat(omBalance).toLocaleString()} OM</span>
+              <span className="font-semibold text-lg text-gray-800">{parseFloat(omBalance).toLocaleString()} OM</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between items-center">
               <span className="text-gray-600">Your USDT Balance:</span>
-              <span className="font-medium">{parseFloat(usdtBalance).toLocaleString()} USDT</span>
+              <span className="font-semibold text-lg text-gray-800">{parseFloat(usdtBalance).toLocaleString()} USDT</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between items-center text-sm">
               <span className="text-gray-600">OM Value (at current price):</span>
-              <span className="font-medium">
+              <span className="font-medium text-gray-700">
                 ${(parseFloat(omBalance) * parseFloat(pricePerOM || '0')).toLocaleString()} USDT
               </span>
             </div>
           </div>
 
           {/* Project Stats */}
-          <div className="pt-4 border-t border-gray-200 space-y-3">
-            <h4 className="font-medium text-gray-900">Project Statistics</h4>
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Total Land OM:</span>
-              <span className="font-medium">{parseFloat(project.totalLandOM).toLocaleString()} OM</span>
-            </div>
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Generation Rate:</span>
-              <span className="font-medium">{project.generateRate} OC/OM/time</span>
-            </div>
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Staking Rate:</span>
-              <span className="font-medium">{project.stakeRate} OC/OM/time</span>
-            </div>
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Project Status:</span>
-              <span className={`font-medium ${project.active ? 'text-green-600' : 'text-gray-600'}`}>
-                {project.active ? 'Active' : 'Inactive'}
-              </span>
+          <div className="pt-4 space-y-4">
+            <h4 className="font-semibold text-gray-800">Project Statistics</h4>
+            <div className="space-y-3 text-sm">
+              <div className="flex justify-between">
+                <span className="text-gray-600">Total Land OM:</span>
+                <span className="font-medium text-gray-700">{parseFloat(project.totalLandOM).toLocaleString()} OM</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-600">Generation Rate:</span>
+                <span className="font-medium text-gray-700">{project.generateRate} OC/OM/time</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-600">Staking Rate:</span>
+                <span className="font-medium text-gray-700">{project.stakeRate} OC/OM/time</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-600">Project Status:</span>
+                <span className={`font-medium px-2 py-0.5 rounded-full text-xs ${project.active ? 'text-green-600 bg-green-100' : 'text-gray-600 bg-gray-100'}`}>
+                  {project.active ? 'Active' : 'Inactive'}
+                </span>
+              </div>
             </div>
           </div>
 
